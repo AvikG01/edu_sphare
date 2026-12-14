@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Default: Futuristic Cosmic Deep Navy (UNESCO Dark) */
+  :root {
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 7%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* UNESCO Electric Azure Primary */
+    --primary: 207 100% 48%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 220 38% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 40% 11%;
+    --muted-foreground: 215 20% 65%;
+    
+    /* Luminous Cyan Accent */
+    --accent: 191 100% 50%;
+    --accent-foreground: 224 71% 4%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 16%;
+    --input: 217 33% 16%;
+    --ring: 207 100% 48%;
+    --radius: 0.85rem;
+
+    --sidebar-background: 224 71% 4%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 207 100% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 38% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 16%;
+    --sidebar-ring: 207 100% 48%;
+  }
+
+  /* Pristine White & UN Blue (UNESCO Light) */
+  .light {
+    --background: 210 40% 99%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Official UNESCO Azure #0077D7 */
+    --primary: 207 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 214 32% 95%;
+    --secondary-foreground: 222 47% 14%;
+    --muted: 214 32% 94%;
+    --muted-foreground: 215 16% 46%;
+    
+    /* Azure Sky Accent */
+    --accent: 198 93% 45%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+    --ring: 207 100% 42%;
+    
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 207 100% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 32% 95%;
+    --sidebar-accent-foreground: 222 47% 14%;
+    --sidebar-border: 214 32% 88%;
+    --sidebar-ring: 207 100% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom Sleek Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full transition-colors;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/60;
+  }
+}
+
+@layer components {
+  /* Glassmorphic Panels */
+  .glass-card {
+    @apply bg-card/70 backdrop-blur-xl border border-white/10 shadow-glass transition-all duration-300;
+  }
+
+  .light .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-sky-100/80 shadow-glass-sm;
+  }
+
+  .glass-panel {
+    @apply bg-card/60 backdrop-blur-2xl border border-white/10 shadow-glass;
+  }
+
+  .light .glass-panel {
+    @apply bg-white/85 backdrop-blur-2xl border border-sky-200/50 shadow-glass;
+  }
+
+  .glass-nav {
+    @apply bg-background/80 backdrop-blur-2xl border-b border-border/60 sticky top-0 z-50;
+  }
+
+  /* Futuristic Glowing Badges */
+  .unesco-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-primary/10 border border-primary/25 text-primary backdrop-blur-md;
+  }
+
+  .unesco-gradient-text {
+    @apply bg-gradient-to-r from-sky-400 via-blue-500 to-cyan-400 bg-clip-text text-transparent;
+  }
+
+  .light .unesco-gradient-text {
+    @apply bg-gradient-to-r from-blue-700 via-sky-600 to-cyan-600 bg-clip-text text-transparent;
+  }
+
+  /* Interactive Glow Cards */
+  .card-glow {
+    @apply relative overflow-hidden transition-all duration-300 hover:shadow-neon-blue hover:-translate-y-1;
+  }
+  
+  .card-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-primary/15 via-accent/10 to-transparent opacity-0 transition-opacity duration-300 pointer-events-none;
+  }
+  
+  .card-glow:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Background Ambient Mesh */
+  .ambient-glow {
+    background: radial-gradient(circle at 50% 0%, rgba(0, 119, 215, 0.18) 0%, rgba(0, 229, 255, 0.05) 45%, transparent 70%);
+  }
+
+  .light .ambient-glow {
+    background: radial-gradient(circle at 50% 0%, rgba(0, 119, 215, 0.08) 0%, rgba(56, 189, 248, 0.04) 45%, transparent 70%);
+  }
+
+  .grid-pattern {
+    background-image: 
+      linear-gradient(to right, rgba(0, 119, 215, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 119, 215, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .shimmer-effect {
+    @apply bg-gradient-to-r from-transparent via-white/10 to-transparent bg-[length:200%_100%] animate-shimmer;
+  }
+}
